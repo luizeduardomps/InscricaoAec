@@ -7,10 +7,9 @@ import {
   StyleSheet,
 } from "react-native";
 
-// Estende as propriedades nativas do TextInput e adiciona as nossas
 interface FormInputProps extends TextInputProps {
   label: string;
-  error?: string; // error é opcional
+  error?: string;
 }
 
 export const FormInput = ({ label, error, ...rest }: FormInputProps) => {

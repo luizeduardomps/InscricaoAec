@@ -13,15 +13,15 @@ import { FormInput } from "./components/FormInput";
 import { FormButton } from "./components/FormButton";
 
 export default function InscricaoCampeonato() {
-  // Requisito 2: Ciclo de Vida (loading simulado)
+  // Ciclo de Vida (loading simulado)
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
-  // Requisito 6: Gerenciamento de Estado (useState) para 3+ campos
+  // Gerenciamento de Estado (useState)
   const [nome, setNome] = useState<string>("");
   const [equipe, setEquipe] = useState<string>("");
   const [dataNascimento, setDataNascimento] = useState<string>("");
 
-  // Requisito 7: Switch
+  // Switch
   const [aceitaTermos, setAceitaTermos] = useState<boolean>(false);
 
   // Estados de erro
@@ -35,7 +35,7 @@ export default function InscricaoCampeonato() {
     return () => clearTimeout(timer); // Limpeza do timer
   }, []);
 
-  // Requisito 9: Efeito de Monitoramento para habilitar/desabilitar botão
+  // Efeito de Monitoramento para habilitar/desabilitar botão
   useEffect(() => {
     // Validação de negócio simples
     const nomeValido = nome.trim().length >= 3;
@@ -49,7 +49,6 @@ export default function InscricaoCampeonato() {
     }
   }, [nome, equipe, dataNascimento, aceitaTermos]);
 
-  // Funções de atualização com validação em tempo real
   const handleNomeChange = (texto: string) => {
     setNome(texto);
     if (texto.length > 0 && texto.length < 3) {
@@ -84,7 +83,7 @@ export default function InscricaoCampeonato() {
     }
   };
 
-  // Requisito 10: Ação de Submissão
+  // Ação de Submissão
   const handleSubmit = () => {
     const payload = {
       atleta: nome,
@@ -95,11 +94,10 @@ export default function InscricaoCampeonato() {
       timestamp: new Date().toISOString(),
     };
 
-    // Mantemos o log para nós desenvolvedores
     console.log("[LOG] Submissão Realizada com Sucesso!");
     console.table(payload);
 
-    // O Retorno Visual para o Usuário
+    // Retorno Visual para o Usuário
     Alert.alert(
       "Inscrição Confirmada! ⚽",
       `O atleta ${nome} foi inscrito com sucesso na equipe ${equipe}. Prepare as chuteiras!`,
@@ -119,7 +117,7 @@ export default function InscricaoCampeonato() {
     );
   };
 
-  // Tela de Loading (Requisito 2)
+  // Tela de Loading
   if (isLoading) {
     return (
       <View style={styles.loadingContainer}>
@@ -131,7 +129,7 @@ export default function InscricaoCampeonato() {
 
   return (
     <ScreenWrapper>
-      {/* Requisito 3: Identidade Visual (Image) */}
+      {/* Identidade Visual (Image) */}
       <View style={styles.header}>
         <Image
           source={require("./assets/lobinho.png")}
@@ -142,7 +140,7 @@ export default function InscricaoCampeonato() {
         <Text style={styles.subtitle}>INSCRIÇÃO FUTEBOL 7</Text>
       </View>
 
-      {/* Formulário (Requisitos 4 e 6) */}
+      {/* Formulário */}
       <FormInput
         label="NOME COMPLETO DO TÉCNICO"
         placeholder="Digite seu nome"
@@ -168,7 +166,7 @@ export default function InscricaoCampeonato() {
         error={erros.data}
       />
 
-      {/* Requisito 7: Switch */}
+      {/*Switch */}
       <View style={styles.switchContainer}>
         <Text style={styles.switchLabel}>
           Confirmo que as informações estão corretas e aceito os termos do
@@ -182,7 +180,7 @@ export default function InscricaoCampeonato() {
         />
       </View>
 
-      {/* Requisito 8: Componente de Botão */}
+      {/*Componente de Botão */}
       <FormButton
         title="CONFIRMAR INSCRIÇÃO"
         onPress={handleSubmit}
